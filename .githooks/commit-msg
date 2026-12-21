@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Nephele mechanical commit-msg sensor enforcing the 5-dimension Staff DAG contract + DCO.
+set -euo pipefail
+
+MSG_FILE="${1:-}"
+[ -f "${MSG_FILE}" ] || { echo "[FAIL] commit-msg hook requires commit message file path" >&2; exit 2; }
+
+# Allow Git-generated merge/revert commits without blocking automated Git operations
+FIRST_LINE="$(head -n 1 "${MSG_FILE}")"
+if [[ "${FIRST_LINE}" =~ ^(Merge\ |Revert\ ) ]]; then
+  exit 0
+fi
+
+REQUIRED_HEADERS=(
+  "Problem:"
+  "Applied Solution:"
+  "Methodology Used:"
+  "Empirical Proof:"
+  "Artifact Delta Inventory:"
+  "Signed-off-by:"
+)
+
+MISSING=0
+for hdr in "${REQUIRED_HEADERS[@]}"; do
+  if ! grep -Fq "${hdr}" "${MSG_FILE}"; then
+    echo "[FAIL] commit-msg missing required section: ${hdr}" >&2
+    MISSING=1
+  fi
+done
+
+if [ "${MISSING}" -ne 0 ]; then
+  echo "[FAIL] Commit rejected by .githooks/commit-msg (see docs/spec-graph/ci-cd-and-dag-laws.md)" >&2
+  exit 2
+fi

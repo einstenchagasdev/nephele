@@ -8,9 +8,9 @@ Before planning, editing, or auditing any artifact in this repository, read thes
 
 1. **Child-System Charter:** `docs/axioms-graph/engineering-charter.md` — technical category, identity problem, reusable-invariant layer rules, full `goals -> stg -> prx -> critic` lifecycle, and `Critic != Sec` triggers.
 2. **CI/CD & DAG Evidence Laws:** `docs/spec-graph/ci-cd-and-dag-laws.md` — mandatory commit/PR problem-solution-methodology-proof structure, Tier 1/2/3 verification parity, and GitHub Actions supply-chain controls.
-3. **Security Surface Graph:** `docs/sec-graph/` — threat model and $\Delta\Sigma$ trust boundaries (DPC, `DevicePolicyManager`, JNI/`gomobile`, ADB, filesystem confinement, APK signing).
+3. **Security Surface Graph:** `docs/sec-graph/vulnerability-surfaces.md` — threat model and $\Delta\Sigma$ trust boundaries (DPC, `DevicePolicyManager`, JNI/`gomobile`, ADB, filesystem confinement, APK signing).
 4. **Live Radar:** `stg-prx-graphs/goals.md` — current sealed baseline $(a, b, c, 0)$, active WIP lock, and next objective.
-5. **Architecture Map:** `ARCHITECTURE.md` (once materialized) — civic overview of modules and boundaries.
+5. **Architecture Map:** `ARCHITECTURE.md` — civic overview of modules and boundaries.
 
 ## 2. Non-Negotiable Repository Invariants
 
@@ -23,9 +23,19 @@ Before planning, editing, or auditing any artifact in this repository, read thes
 - **DAG Immutability & Separation of Powers:** Never silently modify `mutability: frozen` or `mutability: sealed` documents, never expand declared `write_scope` ($W(s_i)$), never emit `-crt.md` files (append Critic verdicts under `## Critic Verdict Log` in `a.b.c.d-prx.md`), and never self-certify without Out-of-Band mechanical verification.
 - **Security Trigger Discipline (`Critic != Sec`):** Any $\Delta\Sigma \neq \varnothing$, CVE, pre-release gate, or mutation under `.github/workflows/**`, `.githooks/**`, `scripts/**`, or `SECURITY.md` triggers independent `sec` auditing.
 
-## 3. Verification & Human Sovereign Signatory
+## 3. Mandatory 5-Dimension Reporting Contract (Commits, PRs & Agent Handoffs)
 
-Run local mechanical verification before handoff once CI scaffolding is active:
+Every commit message (enforced mechanically by `.githooks/commit-msg`), every Pull Request (guided by `.github/PULL_REQUEST_TEMPLATE.md`), AND every agent handoff summary to the user MUST explicitly report these five dimensions:
+
+1. **Problem:** Exact technical problem, architectural gap, or defect being solved.
+2. **Applied Solution:** Exact mechanism implemented or modified and invariants preserved.
+3. **Methodology Used:** Only methodologies/standards genuinely executed (zero decorative citations).
+4. **Empirical Proof & Locations:** Exact commands, exit codes, test/log file paths, or CI runs proving efficacy (`UNCERTIFIED: <reason>` for any unexecuted remote or scanner check).
+5. **Artifact Delta Inventory:** Explicit list of every file created, added, modified, or removed.
+
+## 4. Verification & Human Sovereign Signatory
+
+Run local mechanical verification before handoff:
 
 ```sh
 make verify
