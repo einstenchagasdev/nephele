@@ -29,7 +29,7 @@ Every commit message (enforced mechanically by `.githooks/commit-msg`), every Pu
 
 1. **Problem:** Exact technical problem, architectural gap, or defect being solved.
 2. **Applied Solution:** Exact mechanism implemented or modified and invariants preserved.
-3. **Methodology Used:** Only methodologies/standards genuinely executed (zero decorative citations).
+3. **Methodology Used & Concrete Grounding:** Only methodologies/standards genuinely executed (zero decorative citations), explaining *how* each methodology shaped the artifact and which anti-pattern or failure mode it concretely blocked (never a bare list of acronyms).
 4. **Empirical Proof & Locations:** Exact commands, exit codes, test/log file paths, or CI runs proving efficacy (`UNCERTIFIED: <reason>` for any unexecuted remote or scanner check).
 5. **Artifact Delta Inventory:** Explicit list of every file created, added, modified, or removed.
 
