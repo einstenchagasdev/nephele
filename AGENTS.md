@@ -33,6 +33,8 @@ Every commit message (enforced mechanically by `.githooks/commit-msg`), every Pu
 4. **Empirical Proof & Locations:** Exact commands, exit codes, test/log file paths, or CI runs proving efficacy (`UNCERTIFIED: <reason>` for any unexecuted remote or scanner check).
 5. **Artifact Delta Inventory:** Explicit list of every file created, added, modified, or removed.
 
+- **Strict Methodology Lock & Behavior-First Reporting:** Never deviate from explicitly declared methodologies unless authorized verbatim by the human operator. Frame commits, PRs, approvals, and test proofs around observable behavior, risk reduction, efficiency gains, and pragmatic formal invariants (e.g., finite state machines) rather than raw code jargon.
+
 ## 4. Verification & Human Sovereign Signatory
 
 Run local mechanical verification before handoff:
