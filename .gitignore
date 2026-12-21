@@ -1,0 +1,37 @@
+# Build artifacts & compiled binaries
+/dist/
+/bin/
+*.exe
+*.out
+*.test
+*.prof
+*.apk
+*.aab
+*.aar
+*.dex
+
+# Android / Gradle build outputs
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/local.properties
+
+# Secrets, keystores & environment files (Class 0 quarantine)
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*secret*
+*credential*
+
+# OS, editor & sync metadata
+.DS_Store
+*.swp
+*.swo
+*.tmp
+*.part
+.stfolder/
+.stignore
