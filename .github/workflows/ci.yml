@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Install SHA-256 verified CI linters (actionlint & zizmor)
+        run: |
+          set -euo pipefail
+          BIN_DIR="${RUNNER_TEMP}/bin"
+          WORK_DIR="${RUNNER_TEMP}/linters"
+          mkdir -p "${BIN_DIR}" "${WORK_DIR}"
+
+          curl -fsSL -o "${WORK_DIR}/actionlint.tar.gz" \
+            "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  ${WORK_DIR}/actionlint.tar.gz" | sha256sum -c -
+          tar -xzf "${WORK_DIR}/actionlint.tar.gz" -C "${BIN_DIR}" actionlint
+
+          curl -fsSL -o "${WORK_DIR}/zizmor.tar.gz" \
+            "https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz"
+          echo "3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43  ${WORK_DIR}/zizmor.tar.gz" | sha256sum -c -
+          tar -xzf "${WORK_DIR}/zizmor.tar.gz" -C "${BIN_DIR}" zizmor
+
+          chmod +x "${BIN_DIR}/actionlint" "${BIN_DIR}/zizmor"
+          echo "${BIN_DIR}" >> "$GITHUB_PATH"
+
+      - name: Run Tier-1 Local == CI verification
+        run: make verify
+
+      - name: Run Gear-2 zizmor pedantic security audit
+        run: make zizmor-pedantic
+
+      - name: Verify deterministic double-build SHA-256 identity
+        run: make double-build
